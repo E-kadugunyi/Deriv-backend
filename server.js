@@ -9,7 +9,7 @@ const APP_ID = process.env.APP_ID;
 const DERIV_TOKEN = process.env.DERIV_API_TOKEN;
 let derivWs;
 function connectDeriv() {
-  derivWs = new WebSocket(wss://ws.derivws.com/websockets/v3?app_id=${APP_ID});
+  derivWs = new WebSocket(`wss://ws.derivws.com/websockets/v3?app_id=${APP_ID}`);
   derivWs.on('open', () => {
     console.log('Connected to Deriv');
     derivWs.send(JSON.stringify({ authorize: DERIV_TOKEN }));
