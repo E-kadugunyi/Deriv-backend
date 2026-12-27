@@ -5,8 +5,8 @@ const cors = require('cors');
 const app = express();
 app.use(cors({ origin: '*' }));
 app.use(express.json());
-const APP_ID = process.env.APP_ID;
-const DERIV_TOKEN = process.env.DERIV_API_TOKEN;
+const APP_ID = process.env.DERIV_APP_ID;
+const DERIV_TOKEN = process.env.DERIV_TOKEN;
 let derivWs;
 function connectDeriv() {
   derivWs = new WebSocket(`wss://ws.derivws.com/websockets/v3?app_id=${APP_ID}`);
